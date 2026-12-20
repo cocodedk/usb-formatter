@@ -6,7 +6,7 @@ A single Bash utility (`format-usb.sh`) that wipes and reformats a USB stick on 
 
 - **Language / Runtime:** Bash (POSIX-aware where reasonable; uses `[[ ]]` so requires bash, not pure sh)
 - **Platform:** Linux only (uses `wipefs`, `sgdisk`, `partprobe`, `mkfs.ntfs`, `mkfs.exfat`, `udisksctl`)
-- **License:** Apache-2.0
+- **License:** MITNC-1.0
 
 ---
 
