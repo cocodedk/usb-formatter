@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!--
+SEO keywords:
+  primary: فلش لینوکس زنده با ذخیره تغییرات
+  secondary: لینوکس لایو با persistence, فلش زنده antiX, نصب لینوکس روی فلش با حفظ فایل‌ها
+  intent: آموزش - کاربر سیستم لینوکسی روی فلش می‌خواهد که فایل‌ها، تنظیمات و برنامه‌ها را بین دو راه‌اندازی نگه دارد
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فلش لینوکس زنده‌ای که تغییرات را نگه می‌دارد - usb-formatter</title>
+<meta name="description" content="با antiX یک فلش لینوکس زنده بسازید که فایل‌ها، تنظیمات و برنامه‌ها را بعد از راه‌اندازی دوباره نگه می‌دارد. پنج مرحله، با همه‌ی دستورها و محدودیت‌ها.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://usb.cocode.dk/fa/live-usb/">
+<link rel="alternate" hreflang="en" href="https://usb.cocode.dk/live-usb/">
+<link rel="alternate" hreflang="fa" href="https://usb.cocode.dk/fa/live-usb/">
+<link rel="alternate" hreflang="x-default" href="https://usb.cocode.dk/live-usb/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="usb-formatter">
+<meta property="og:title" content="فلش لینوکس زنده‌ای که تغییرات را نگه می‌دارد - usb-formatter">
+<meta property="og:description" content="با antiX یک فلش لینوکس زنده بسازید که فایل‌ها، تنظیمات و برنامه‌ها را بعد از راه‌اندازی دوباره نگه می‌دارد. پنج مرحله، با همه‌ی دستورها و محدودیت‌ها.">
+<meta property="og:url" content="https://usb.cocode.dk/fa/live-usb/">
+<meta property="og:image" content="https://usb.cocode.dk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="usb-formatter - ابزار Bash برای فرمت فلش در لینوکس">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فلش لینوکس زنده‌ای که تغییرات را نگه می‌دارد - usb-formatter">
+<meta name="twitter:description" content="با antiX یک فلش لینوکس زنده بسازید که فایل‌ها، تنظیمات و برنامه‌ها را بعد از راه‌اندازی دوباره نگه می‌دارد.">
+<meta name="twitter:image" content="https://usb.cocode.dk/og.png">
+<meta name="twitter:image:alt" content="usb-formatter - ابزار Bash برای فرمت فلش در لینوکس">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="https://brand.cocode.dk/v1.css">
+<script type="module" src="https://brand.cocode.dk/v1.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "فلش لینوکس زنده‌ای که تغییرات را نگه می‌دارد",
+  "description": "روش ساختن فلش لینوکس زنده با antiX که فایل‌ها، تنظیمات و برنامه‌ها را بعد از راه‌اندازی دوباره نگه می‌دارد.",
+  "url": "https://usb.cocode.dk/fa/live-usb/",
+  "image": "https://usb.cocode.dk/og.png",
+  "datePublished": "2026-12-27",
+  "inLanguage": "fa",
+  "author": { "@type": "Person", "name": "بابک بندپی", "url": "https://cocode.dk",
+    "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"] }
+}
+</script>
+</head>
+<body>
+<!-- The cocode.dk family frame. Without JavaScript its children show instead: a way home
+     and the language link. -->
+<cocode-head project="usb-formatter" accent="#D97706" on-accent="#0B0D0E">
+  <a href="https://cocode.dk">cocode.dk</a>
+  <a href="../../live-usb/" hreflang="en">English</a>
+</cocode-head>
+<div class="shell">
+<header class="intro">
+    <p><a href="../">بازگشت به <span class="ltr">usb-formatter</span></a></p>
+    <h1><span class="prompt">$</span> فلش لینوکس زنده‌ای که تغییرات را نگه می‌دارد</h1>
+    <p class="lede">یک سیستم لینوکس را روی فلش USB همراه خود داشته باشید و دفعه‌ی بعد که روشنش می‌کنید، فایل‌ها، تنظیمات و برنامه‌هایتان سر جایشان باشند. این راهنما از antiX استفاده می‌کند که یک لینوکس کم‌حجم است.</p>
+    <div class="hazard-stripe" role="presentation"></div>
+</header>
+
+<section id="what">
+    <h2>چه چیزی به دست می‌آورید</h2>
+    <p><strong>سیستم زنده</strong> (live) به جای دیسک خود کامپیوتر، از روی فلش اجرا می‌شود. چنین سیستمی معمولاً با خاموش شدن همه چیز را فراموش می‌کند. <strong>ماندگاری</strong> (persistence) یعنی فایل‌ها، تنظیمات، رمزهای وای‌فای و برنامه‌هایی که نصب کرده‌اید روی فلش باقی می‌مانند.</p>
+    <p>اگر سیستم را با یک ابزار ساده‌ی کپی مثل <code>dd</code> روی فلش بنویسید، فلش فقط‌خواندنی می‌شود و antiX نمی‌تواند چیزی روی آن ذخیره کند. برای همین در این راهنما از ابزار خود antiX استفاده می‌کنیم که فلشی قابل نوشتن می‌سازد.</p>
+    <p>نمونه‌ی ما antiX 26.1، نسخه‌ی ۶۴ بیتی <code>full</code> است که بر پایه‌ی Debian 13 ساخته شده. پیش از شروع به این‌ها نیاز دارید:</p>
+    <ul>
+        <li>یک فلش ۱۶ گیگابایتی یا بزرگ‌تر که چیز لازمی روی آن نباشد.</li>
+        <li>یک کامپیوتر با Debian یا Ubuntu برای اجرای دستورها. نام بسته‌ها را برای لینوکس‌های دیگر بررسی نکرده‌ایم.</li>
+        <li>جای خالی برای یک دانلود ۲٫۴۵ گیگابایتی.</li>
+        <li>کامپیوتری که بخواهید با فلش روشنش کنید و بتوانید Secure Boot را در آن خاموش کنید. <a href="#limits">چرا لازم است</a>.</li>
+    </ul>
+    <div class="callout hazard">
+        <strong>هشدار</strong><br>
+        مرحله‌ی ۳ تمام فلش را پاک می‌کند و این کار برگشت ندارد. لطفاً اول از هر چه لازم دارید یک کپی بگیرید.
+    </div>
+    <p>پروژه‌ی usb-formatter وابسته به antiX نیست. اسکریپت <code>format-usb.sh</code> هم فلش زنده نمی‌سازد؛ وقتی به کار می‌آید که <a href="#restore">بخواهید فلش را به حالت عادی برگردانید</a>.</p>
+</section>
+
+<section id="step-1">
+    <h2>مرحله‌ی ۱: دانلود antiX و بررسی آن</h2>
+    <p>چیزی که دانلود می‌کنید یک <strong>ISO</strong> است: یک فایل که تمام سیستم داخل آن است. ترمینال را باز کنید، یعنی پنجره‌ای که دستورها را در آن می‌نویسید، و این خط‌ها را یکی‌یکی اجرا کنید. خط دوم بررسی می‌کند که فایل کامل و بدون تغییر رسیده باشد.</p>
+<pre><code>curl -L -o antiX-26.1_x64-full.iso https://sourceforge.net/projects/antix-linux/files/Final/antiX-26.1/antiX-26.1_x64-full.iso/download
+echo "293381af0b7c48399abe015da8f67d41fd34372b73c4aafcf53747fbaed22371  antiX-26.1_x64-full.iso" | sha256sum --check</code></pre>
+    <p>باید <code>antiX-26.1_x64-full.iso: OK</code> را ببینید. اگر ندیدید، فایل را پاک کنید و دوباره دانلود کنید. می‌توانید آن عدد طولانی را با عدد <a href="https://antixlinux.com/download/">صفحه‌ی دانلود antiX</a> مقایسه کنید.</p>
+</section>
+
+<section id="step-2">
+    <h2>مرحله‌ی ۲: برداشتن ابزار ساخت فلش</h2>
+    <p>ابزاری که فلش را می‌نویسد <code>live-usb-maker</code> نام دارد و داخل همان ISO است. این خط‌ها سه بسته‌ی کمکی نصب می‌کنند، ISO را باز می‌کنند، ابزار را بیرون می‌آورند و ISO را دوباره می‌بندند. در همان پوشه‌ی مرحله‌ی ۱ بمانید. <code>sudo</code> دستور را با دسترسی مدیر سیستم اجرا می‌کند و ممکن است رمزتان را بپرسد.</p>
+<pre><code>sudo apt install extlinux syslinux-common squashfs-tools
+sudo mkdir -p /mnt/antix
+sudo mount -o loop,ro antiX-26.1_x64-full.iso /mnt/antix
+unsquashfs /mnt/antix/antiX/linuxfs usr/bin/live-usb-maker usr/lib/cli-shell-utils
+ln -s lib/cli-shell-utils squashfs-root/usr/cli-shell-utils
+sudo umount /mnt/antix</code></pre>
+    <p>حالا باید پوشه‌ای به نام <code>squashfs-root</code> داشته باشید. نسخه‌ی عمومی این ابزار در GitHub مال سال ۲۰۱۷ است، پس لطفاً همین نسخه‌ی داخل ISO را به کار ببرید. در antiX و MX Linux این ابزار از قبل نصب است: از این مرحله فقط خط <code>mkdir</code> را اجرا کنید و در مرحله‌ی ۳ به جای <code>squashfs-root/usr/bin/live-usb-maker</code> بنویسید <code>live-usb-maker</code>.</p>
+</section>
+
+<section id="step-3">
+    <h2>مرحله‌ی ۳: پیدا کردن فلش و نوشتن روی آن</h2>
+    <div class="callout hazard">
+        <strong>هشدار: این مرحله تمام فلش را پاک می‌کند</strong><br>
+        خط آخر بلافاصله شروع به کار می‌کند و نمی‌پرسد «مطمئنید؟». اگر نام دیسک اشتباهی را بدهید، هر چه روی آن دیسک است از بین می‌رود و برنمی‌گردد. لطفاً نام را دو بار بررسی کنید.
+    </div>
+    <p>فلش را وصل کنید و خط‌ها را یکی‌یکی اجرا کنید. <code>/dev/sdX</code> فقط یک نام نمونه است: هم اینجا و هم در مرحله‌ی ۴، به جای <code>sdX</code> نام فلش خودتان را بنویسید.</p>
+    <div class="callout">
+        <strong>بررسی اختیاری، پیش از اجرای خط سوم</strong><br>
+        اگر <a href="../#install"><span class="ltr">format-usb.sh</span></a> را دارید، <code>./format-usb.sh /dev/sdX TEST --dry-run</code> را اجرا کنید. این دستور دیسکی را که جداشدنی نباشد رد می‌کند و هیچ چیزی را تغییر نمی‌دهد. قبول شدن در این بررسی ثابت نمی‌کند که فلش درست را انتخاب کرده‌اید؛ پس اندازه و مدل را هم مقایسه کنید.
+    </div>
+<pre><code>lsblk -o NAME,SIZE,MODEL,RM,MOUNTPOINTS
+sudo umount /dev/sdX*
+sudo squashfs-root/usr/bin/live-usb-maker gui --no-ucode --from="$PWD/antiX-26.1_x64-full.iso" --target=/dev/sdX</code></pre>
+    <ol class="steps">
+        <li>خط اول دیسک‌ها را فهرست می‌کند. فلش را از روی اندازه و مدلش پیدا کنید. ستون <code>RM</code> برای فلش جداشدنی عدد 1 را نشان می‌دهد.</li>
+        <li>خط دوم ارتباط فلش را با میزکار قطع می‌کند تا بشود روی آن نوشت. پیام <code>not mounted</code> اشکالی ندارد.</li>
+        <li>خط سوم فلش را پاک می‌کند و antiX را روی آن می‌نویسد. در پایان <code>&gt;&gt; done</code> را می‌بینید. روی فلش Kingston DataTraveler 3.0 ما حدود ده دقیقه طول کشید؛ فلش شما ممکن است تندتر یا کندتر باشد.</li>
+    </ol>
+</section>
+
+<section id="step-4">
+    <h2>مرحله‌ی ۴: روشن کردن ماندگاری</h2>
+    <p>ماندگاری در حالت عادی خاموش است. این خط‌ها یک فایل ۸ گیگابایتی به نام <code>antiX/rootfs</code> روی فلش می‌سازند که antiX تغییرات شما را در آن نگه می‌دارد، و به منوی راه‌اندازی antiX، یعنی منویی که هنگام روشن شدن با فلش می‌آید، می‌گویند از آن استفاده کند. همان نامی را به کار ببرید که در مرحله‌ی ۳ به کار بردید. <strong>این مرحله را فقط یک بار انجام دهید:</strong> اگر بعداً تکرارش کنید، همه‌ی چیزهایی که antiX روی فلش ذخیره کرده پاک می‌شود و برنمی‌گردد.</p>
+<pre><code>sudo mount /dev/sdX1 /mnt/antix
+sudo fallocate -l 8G /mnt/antix/antiX/rootfs
+sudo mkfs.ext4 -F -m0 -L rootfs /mnt/antix/antiX/rootfs
+echo "persistence=p_static_root" | sudo tee -a /mnt/antix/boot/grub/grubenv.cfg
+sudo sed -i '/failsafe/!s/^\( *APPEND quiet\)/\1 p_static_root/' /mnt/antix/boot/syslinux/kernel0.cfg /mnt/antix/boot/syslinux/kernel1.cfg
+sudo umount /mnt/antix</code></pre>
+    <p>برای اندازه‌ی دیگر، <code>8G</code> را در خط دوم عوض کنید. این فایل باید در کنار حدود ۲٫۵ گیگابایت خود سیستم روی فلش جا شود. منوی خود antiX حداکثر ۴۰ گیگابایت (<span class="ltr">40 GiB</span>) پیشنهاد می‌کند. خط <code>echo</code> برای کامپیوترهای جدیدتر است که با <strong>UEFI</strong> روشن می‌شوند و خط <code>sed</code> برای کامپیوترهای قدیمی‌تر که با <strong>BIOS</strong> روشن می‌شوند. هر دو را اجرا کنید تا فلش برای هر دو نوع آماده باشد.</p>
+    <p>صبر کنید تا خط آخر تمام شود. اگر فلش هنوز در فایل‌منیجر دیده می‌شود، آنجا هم آن را eject کنید. بعد می‌توانید فلش را بیرون بکشید.</p>
+</section>
+
+<section id="step-5">
+    <h2>مرحله‌ی ۵: روشن کردن و امتحان</h2>
+    <p>اینجا دستوری برای نوشتن در ترمینال نیست. این مرحله را روی کامپیوتری انجام دهید که می‌خواهید با فلش روشن شود.</p>
+    <ol class="steps">
+        <li>اگر این کامپیوتر ویندوز هم دارد، اول کلید بازیابی BitLocker آن را پیدا و یادداشت کنید، چون ممکن است ویندوز بعد از این تغییر آن را بخواهد. بعد در تنظیمات firmware کامپیوتر، یعنی صفحه‌ی تنظیماتی که می‌توانید پیش از بالا آمدن سیستم باز کنید، Secure Boot را خاموش کنید.</li>
+        <li>فلش را وصل نگه دارید، کامپیوتر را دوباره روشن کنید و منوی boot را باز کنید، که اغلب با <code>F12</code>، <code>F10</code>، <code>F9</code> یا <code>Esc</code> باز می‌شود. فلش را انتخاب کنید.</li>
+        <li>در کامپیوتر UEFI یک بار کلید جهت‌نمای پایین را بزنید تا به <code>antiX-26.1 x64-full</code> برسید و بعد Enter را بزنید. در کامپیوتر قدیمی‌تر با BIOS، اول <code>Use Legacy Kernel</code> و بعد <code>Normal Boot</code> را انتخاب کنید.</li>
+        <li>بار اول، سیستم رمزهای تازه می‌خواهد: اول برای <code>root</code> که مدیر سیستم است، بعد برای <code>demo</code> که کاربر روزمره‌ی شماست. تا پیش از این، رمز هر کدام همان نامش است، یعنی <code>root</code> و <code>demo</code>؛ پس لطفاً رمز خودتان را بگذارید.</li>
+        <li>به پنل سمت راست میزکار نگاه کنید. باید <code>Persist Root Enabled</code> را نشان دهد.</li>
+        <li>یک فایل کوچک ذخیره کنید، کامپیوتر را دوباره با فلش راه‌اندازی کنید و ببینید فایل هنوز هست یا نه. اگر هست، فلش شما تغییرات را نگه می‌دارد.</li>
+    </ol>
+</section>
+
+<section id="modes">
+    <h2>کدام نوع ماندگاری</h2>
+    <p>antiX می‌تواند تغییرات را به چند روش نگه دارد. این راهنما روش اول جدول زیر را به کار می‌برد. در این روش، antiX هنگام خاموش شدن نمی‌پرسد که تغییرات را ذخیره کند یا نه، و از حافظه‌ی موقت کامپیوتر (RAM) کم مصرف می‌کند.</p>
+    <table class="flags">
+        <thead><tr><th>حالت</th><th>چه چیزی و چطور نگه داشته می‌شود</th></tr></thead>
+        <tbody>
+            <tr><td>p_static_root</td><td>سیستم و فایل‌های شخصی، در یک فایل روی فلش، همزمان با کار شما. ما همین را آزمایش کرده‌ایم.</td></tr>
+            <tr><td>persist_all</td><td>تغییرات سیستم در حافظه‌ی موقت کامپیوتر (RAM) نگه داشته می‌شود و فایل‌های شخصی روی فلش است. ما آزمایشش نکرده‌ایم.</td></tr>
+            <tr><td>persist_home</td><td>فقط فایل‌های شخصی نگه داشته می‌شود. ما آزمایشش نکرده‌ایم.</td></tr>
+        </tbody>
+    </table>
+    <p>هنگام روشن شدن antiX هم می‌توانید حالت را دستی انتخاب کنید. در منوی UEFI اول <code>Advanced Options</code> و بعد <code>Persistence option</code> را باز کنید. در منوی قدیمی‌تر BIOS کلید <code>F5</code> یعنی <code>Persist</code> را بزنید.</p>
+</section>
+
+<section id="limits">
+    <h2>محدودیت‌هایی که باید بدانید</h2>
+    <dl class="guards">
+        <div><dt>Secure Boot باید خاموش باشد</dt><dd>Secure Boot بررسی‌ای است که فقط به نرم‌افزارهای مورد اعتماد کامپیوتر اجازه‌ی شروع می‌دهد. اگر روشن باشد، منوی antiX می‌آید ولی خود antiX بالا نمی‌آید و خطای <code>error: bad shim signature</code> را می‌بینید.</dd></div>
+        <div><dt>رمزنگاری نشده</dt><dd>هر کس فلش را در دست داشته باشد می‌تواند محتوای آن را بخواند، حتی بدون رمز شما. لطفاً مدارک خصوصی یا اطلاعات محرمانه روی آن نگذارید.</dd></div>
+        <div><dt>فرسودگی و سرعت</dt><dd>تغییرات همزمان با کار شما روی فلش نوشته می‌شود. پس روی این فلش بیشتر از فلشی که چیزی ذخیره نمی‌کند نوشته می‌شود و در نتیجه بیشتر هم فرسوده می‌شود. سرعت antiX هم به فلش شما بستگی دارد. لطفاً از فایل‌های مهم یک کپی در جای دیگری نگه دارید.</dd></div>
+        <div><dt>چه چیزی را آزمایش کردیم</dt><dd>در دسامبر ۲۰۲۶ یک فلش مجازی نوشتیم، ماندگاری را روشن کردیم و آن را در ماشین مجازی، یعنی کامپیوتری شبیه‌سازی‌شده با نرم‌افزار، اجرا کردیم. بعد از راه‌اندازی دوباره، فایل ذخیره‌شده و رمز تازه سر جایشان بودند، هم با UEFI و هم با BIOS قدیمی.</dd></div>
+        <div><dt>چه چیزی را آزمایش نکردیم</dt><dd>یک فلش واقعی (Kingston DataTraveler 3.0) را از Ubuntu نوشتیم و محتوایش را بررسی کردیم، ولی هنوز هیچ کامپیوتر واقعی را با آن روشن نکرده‌ایم. نوشتن فلش از Fedora یا Arch را هم امتحان نکرده‌ایم.</dd></div>
+    </dl>
+</section>
+
+<section id="restore">
+    <h2>برگرداندن فلش به حالت عادی</h2>
+    <div class="callout hazard">
+        <strong>هشدار</strong><br>
+        این کار antiX و همه‌ی چیزهایی را که روی فلش ذخیره کرده‌اید پاک می‌کند و برگشت ندارد. فایل‌های شما داخل یک فایل بزرگ روی فلش هستند و کامپیوتر دیگر آن‌ها را نشان نمی‌دهد. اول antiX را از روی فلش اجرا کنید و فایل‌ها را در جای دیگری کپی کنید.
+    </div>
+    <p>اسکریپت ما، <code>format-usb.sh</code>، آن را دوباره به یک فلش معمولی تبدیل می‌کند. <a href="../#install">اسکریپت را بگیرید</a>، کامپیوتر را با سیستم خودش روشن کنید و نام فلش را دوباره با خط <code>lsblk</code> مرحله‌ی ۳ پیدا کنید. به جای <code>sdX</code> همان نام را بنویسید. خط اول زیر بسته‌های لازم را نصب می‌کند. خط دوم فقط نشان می‌دهد چه اتفاقی خواهد افتاد. خط سوم کار را انجام می‌دهد، بعد از این که <code>YES</code> را تایپ کنید.</p>
+<pre><code>sudo apt install util-linux gdisk parted ntfs-3g exfatprogs udisks2
+./format-usb.sh /dev/sdX KINGSTON --dry-run
+sudo ./format-usb.sh /dev/sdX KINGSTON</code></pre>
+    <p><code>KINGSTON</code> فقط نمونه‌ای از یک برچسب است، یعنی اسمی که خودتان برای فلش انتخاب می‌کنید. فرمت آن NTFS است که ویندوز می‌خواند. اگر exFAT را ترجیح می‌دهید، <code>--exfat</code> را به آخر دو خط آخر اضافه کنید.</p>
+</section>
+
+<footer class="foot">MITNC-1.0</footer>
+</div>
+<cocode-foot repo="cocodedk/usb-formatter">
+  <a href="https://cocode.dk">cocode.dk</a>
+</cocode-foot>
+<script src="../../live-usb/webmcp.js" defer></script>
+</body>
+</html>

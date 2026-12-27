@@ -13,6 +13,8 @@ The tool refuses any non-removable device, refuses if a system mountpoint or act
 
 - [Website (English)](https://usb.cocode.dk/)
 - [Website (Persian)](https://usb.cocode.dk/fa/)
+- [Live Linux USB guide (English)](https://usb.cocode.dk/live-usb/): Make an antiX live USB stick that keeps your changes. Declares two read-only WebMCP tools: `describe` (page title, language, and section ids with headings) and `get_step` (heading, text and commands of one step, 1 to 5).
+- [Live Linux USB guide (Persian)](https://usb.cocode.dk/fa/live-usb/): The same guide in Persian. Declares two read-only WebMCP tools: `describe` (page title, language, and section ids with headings) and `get_step` (heading, text and commands of one step, 1 to 5).
 - [CONTRIBUTING](https://github.com/cocodedk/usb-formatter/blob/main/CONTRIBUTING.md): Local setup, hooks, commit conventions
 - [SECURITY](https://github.com/cocodedk/usb-formatter/blob/main/SECURITY.md): Vulnerability reporting
 
