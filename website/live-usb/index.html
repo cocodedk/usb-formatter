@@ -133,7 +133,7 @@ sudo umount /mnt/antix</code></pre>
     <ol class="steps">
         <li>If this computer also has Windows, first find and save its BitLocker recovery key, because Windows may ask for it after this change. Then turn Secure Boot off in the computer's firmware settings, the setup screen you can open before the system starts.</li>
         <li>With the stick plugged in, restart and open the boot menu, often with F12, F10, F9 or Esc. Choose the stick.</li>
-        <li>On a UEFI computer, press the down arrow once to reach "antiX-26.1 x64-full", then press Enter. On an older BIOS computer, choose "Use Legacy Kernel", then "Normal Boot".</li>
+        <li>On a UEFI computer, press the down arrow once to reach "antiX-26.1 x64-full", then press Enter. This line starts antiX with the kernel shown on the line above it. On an older BIOS computer, choose "Use Legacy Kernel", then "Normal Boot".</li>
         <li>The first start asks for new passwords: first for <code>root</code>, the administrator, then for <code>demo</code>, your everyday user. Before this they are the same as the names, <code>root</code> and <code>demo</code>, so please choose your own.</li>
         <li>If the desktop does not appear, see <a href="#graphics">the next section</a>. If it does, look at the panel on the right of the desktop. It should show "Persist Root Enabled".</li>
         <li>Save a small file, restart from the stick, and see that the file is still there. If it is, your stick keeps your changes.</li>
@@ -146,7 +146,7 @@ sudo umount /mnt/antix</code></pre>
         <li>When antiX asks for a video card, press Enter without choosing one. Both chips then stay available.</li>
         <li>On a newer computer, use the newer <strong>kernel</strong>, the core of the system. In the UEFI menu, press Enter on "Kernel: 5.10 Legacy" and choose "Kernel: 6.6 Modern". In the BIOS menu, choose "Use Modern Kernel".</li>
     </ul>
-    <p>If you already chose a card and the desktop does not start, plug the stick into the computer you wrote it on and run the lines below, with your stick's name instead of <code>sdX</code>. They remove the saved choice, stop the question, and make the 6.6 kernel the default on UEFI computers. Your files and passwords stay. We repaired our stick this way, but have not yet confirmed that the desktop starts on that laptop.</p>
+    <p>If you already chose a card and the desktop does not start, plug the stick into the computer you wrote it on and run the lines below, with your stick's name instead of <code>sdX</code>. They remove the saved choice, stop the question, and make the 6.6 kernel the default on UEFI computers. Your files and passwords stay. We repaired our stick this way, and the desktop then started on that laptop.</p>
 <pre><code>sudo mkdir -p /mnt/antix /mnt/store
 sudo mount /dev/sdX1 /mnt/antix
 printf 'kernel=vmlinuz1\nvcard=off\n' | sudo tee -a /mnt/antix/boot/grub/grubenv.cfg
@@ -174,7 +174,7 @@ sudo umount /mnt/store /mnt/antix</code></pre>
         <div><dt>Not encrypted</dt><dd>Anybody who holds the stick can read what is on it, even without your password. Please do not keep private papers or secrets on it.</dd></div>
         <div><dt>Wear and speed</dt><dd>Changes are written to the stick as you work. That means more writing, and so more wear, than on a stick that saves nothing. How fast antiX feels depends on your stick. Please keep a copy of important files somewhere else.</dd></div>
         <div><dt>What we tested</dt><dd>In December 2026 we wrote a virtual USB stick, turned persistence on and started it in a virtual machine, a computer simulated in software. After a restart, a saved file and the new password were still there, on both UEFI and older BIOS.</dd></div>
-        <div><dt>What is not confirmed yet</dt><dd>We wrote a real stick (Kingston DataTraveler 3.0) from Ubuntu and checked its contents, and started a laptop from it. antiX started and saved its changes to the stick, but <a href="#graphics">the desktop did not appear</a> after we chose the NVIDIA chip. We have not yet confirmed a working desktop on a real computer. We have not tried writing the stick from Fedora or Arch.</dd></div>
+        <div><dt>What is not confirmed yet</dt><dd>We wrote a real stick (Kingston DataTraveler 3.0) from Ubuntu and checked its contents, and started a laptop from it. antiX started and saved its changes to the stick, but <a href="#graphics">the desktop did not appear</a> after we chose the NVIDIA chip. After the repair, the desktop worked, but Wi-Fi did not yet. We have not tried writing the stick from Fedora or Arch.</dd></div>
     </dl>
 </section>
 <section id="restore">

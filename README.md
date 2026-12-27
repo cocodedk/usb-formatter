@@ -73,7 +73,7 @@ Main limits:
 - Secure Boot (a firmware check that only lets approved systems start) must be turned off.
 - On laptops with two graphics chips, choosing NVIDIA can stop the desktop from starting, and antiX remembers that choice. The guide shows [how to avoid and repair this](https://usb.cocode.dk/live-usb/#graphics).
 - The stick is not encrypted: anybody holding it can read your files and settings.
-- Started and restarted only in a virtual machine (a computer simulated in software), on both UEFI and older BIOS. A real stick was written from Ubuntu and started on a laptop: antiX started and saved its changes to the stick, but the desktop did not appear after the NVIDIA chip was chosen. A working desktop on a real computer is not confirmed yet. Writing from Fedora or Arch was not tested.
+- Started and restarted only in a virtual machine (a computer simulated in software), on both UEFI and older BIOS. A real stick was written from Ubuntu and started on a laptop: antiX started and saved its changes to the stick, but the desktop did not appear after the NVIDIA chip was chosen. After the repair in the guide the desktop worked, but Wi-Fi did not yet. Writing from Fedora or Arch was not tested.
 
 ## Requirements
 
