@@ -28,10 +28,6 @@ SEO keywords:
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Live Linux USB That Keeps Your Changes - usb-formatter">
-<meta name="twitter:description" content="Make a live Linux USB stick with antiX that keeps your files, settings and programs after a restart.">
-<meta name="twitter:image" content="https://usb.cocode.dk/og.png">
-<meta name="twitter:image:alt" content="usb-formatter - Bash utility to reformat USB drives on Linux">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="https://brand.cocode.dk/v1.css">
@@ -52,8 +48,7 @@ SEO keywords:
 </script>
 </head>
 <body>
-<!-- The cocode.dk family frame. Without JavaScript its children show instead: a way home
-     and the language link. -->
+<!-- The cocode.dk family frame. Without JavaScript its children shows instead: a way home and the language link. -->
 <cocode-head project="usb-formatter" accent="#D97706" on-accent="#0B0D0E">
   <a href="https://cocode.dk">cocode.dk</a>
   <a href="../fa/live-usb/" hreflang="fa">فارسی</a>
@@ -65,7 +60,6 @@ SEO keywords:
     <p class="lede">Carry a Linux system on a USB stick, and find your files, settings and programs still there the next time you start it. This guide uses antiX, a small Linux system.</p>
     <div class="hazard-stripe" role="presentation"></div>
 </header>
-
 <section id="what">
     <h2>what you get</h2>
     <p>A <strong>live system</strong> starts from the stick instead of the computer's own disk. Normally it forgets everything when you shut it down. <strong>Persistence</strong> means that your files, settings, Wi-Fi passwords and installed programs are kept on the stick.</p>
@@ -83,7 +77,6 @@ SEO keywords:
     </div>
     <p>usb-formatter is not affiliated with antiX. The <code>format-usb.sh</code> script does not make live sticks; it is useful <a href="#restore">when you want the stick back</a>.</p>
 </section>
-
 <section id="step-1">
     <h2>step 1: download antiX and check it</h2>
     <p>The download is an <strong>ISO</strong>: one file that holds the whole system. Open a terminal, the window where you type commands, and run these lines one at a time. The second line checks that the file arrived complete and unchanged.</p>
@@ -91,7 +84,6 @@ SEO keywords:
 echo "293381af0b7c48399abe015da8f67d41fd34372b73c4aafcf53747fbaed22371  antiX-26.1_x64-full.iso" | sha256sum --check</code></pre>
     <p>You should see <code>antiX-26.1_x64-full.iso: OK</code>. If you do not, please delete the file and download it again. You can compare the long number with the one on <a href="https://antixlinux.com/download/">antiX's download page</a>.</p>
 </section>
-
 <section id="step-2">
     <h2>step 2: get antiX's USB maker</h2>
     <p>The tool that writes the stick is called <code>live-usb-maker</code>, and it is inside the ISO. These lines install three helper packages, open the ISO, copy the tool out and close the ISO again. Stay in the same folder as in step 1. <code>sudo</code> runs a command as administrator and may ask for your password.</p>
@@ -103,7 +95,6 @@ ln -s lib/cli-shell-utils squashfs-root/usr/cli-shell-utils
 sudo umount /mnt/antix</code></pre>
     <p>You should now have a folder named <code>squashfs-root</code>. The public copy of the tool on GitHub is from 2017, so please use the one from the ISO. On antiX or MX Linux the tool is already installed: run only the <code>mkdir</code> line here, and in step 3 type <code>live-usb-maker</code> instead of <code>squashfs-root/usr/bin/live-usb-maker</code>.</p>
 </section>
-
 <section id="step-3">
     <h2>step 3: find the stick and write it</h2>
     <div class="callout hazard">
@@ -124,7 +115,6 @@ sudo squashfs-root/usr/bin/live-usb-maker gui --no-ucode --from="$PWD/antiX-26.1
         <li>The third line erases the stick and writes antiX to it. It ends with <code>&gt;&gt; done</code>. This took about ten minutes on our Kingston DataTraveler 3.0; your stick may be faster or slower.</li>
     </ol>
 </section>
-
 <section id="step-4">
     <h2>step 4: turn persistence on</h2>
     <p>Persistence is off by default. These lines create one 8 GB file on the stick, <code>antiX/rootfs</code>, where antiX keeps your changes. They also tell the start menu to use it. Use the same stick name as in step 3. <strong>Do this step only once:</strong> running it again erases everything antiX has saved on the stick, and this cannot be undone.</p>
@@ -137,7 +127,6 @@ sudo umount /mnt/antix</code></pre>
     <p>For another size, change <code>8G</code> in the second line. It must fit on the stick beside about 2.5 GB of system. antiX's own menu offers at most 40 GiB. The <code>echo</code> line is for newer computers, which start with <strong>UEFI</strong>; the <code>sed</code> line is for older ones, which start with <strong>BIOS</strong>. Run both, and the stick is set up for either kind.</p>
     <p>Wait until the last line has finished. If the stick still shows in your file manager, eject it there too. Then you can pull it out.</p>
 </section>
-
 <section id="step-5">
     <h2>step 5: start it and check</h2>
     <p>There is nothing to type in the terminal here. You do this step on the computer you want to start from the stick.</p>
@@ -146,11 +135,25 @@ sudo umount /mnt/antix</code></pre>
         <li>With the stick plugged in, restart and open the boot menu, often with F12, F10, F9 or Esc. Choose the stick.</li>
         <li>On a UEFI computer, press the down arrow once to reach "antiX-26.1 x64-full", then press Enter. On an older BIOS computer, choose "Use Legacy Kernel", then "Normal Boot".</li>
         <li>The first start asks for new passwords: first for <code>root</code>, the administrator, then for <code>demo</code>, your everyday user. Before this they are the same as the names, <code>root</code> and <code>demo</code>, so please choose your own.</li>
-        <li>Look at the panel on the right of the desktop. It should show "Persist Root Enabled".</li>
+        <li>If the desktop does not appear, see <a href="#graphics">the next section</a>. If it does, look at the panel on the right of the desktop. It should show "Persist Root Enabled".</li>
         <li>Save a small file, restart from the stick, and see that the file is still there. If it is, your stick keeps your changes.</li>
     </ol>
 </section>
-
+<section id="graphics">
+    <h2>if the desktop does not appear</h2>
+    <p>Some laptops have two graphics chips, for example AMD and NVIDIA. antiX then asks which one to use, and with persistence on it remembers the answer. On our test laptop (AMD and an NVIDIA RTX 3070 Max-Q) we chose NVIDIA. The desktop did not start, and the error was "Cannot run in framebuffer mode". Two things help to avoid this:</p>
+    <ul>
+        <li>When antiX asks for a video card, press Enter without choosing one. Both chips then stay available.</li>
+        <li>On a newer computer, use the newer <strong>kernel</strong>, the core of the system. In the UEFI menu, press Enter on "Kernel: 5.10 Legacy" and choose "Kernel: 6.6 Modern". In the BIOS menu, choose "Use Modern Kernel".</li>
+    </ul>
+    <p>If you already chose a card and the desktop does not start, plug the stick into the computer you wrote it on and run the lines below, with your stick's name instead of <code>sdX</code>. They remove the saved choice, stop the question, and make the 6.6 kernel the default on UEFI computers. Your files and passwords stay. We repaired our stick this way, but have not yet confirmed that the desktop starts on that laptop.</p>
+<pre><code>sudo mkdir -p /mnt/antix /mnt/store
+sudo mount /dev/sdX1 /mnt/antix
+printf 'kernel=vmlinuz1\nvcard=off\n' | sudo tee -a /mnt/antix/boot/grub/grubenv.cfg
+sudo mount -o loop /mnt/antix/antiX/rootfs /mnt/store
+sudo rm -f /mnt/store/upper/etc/X11/xorg.conf /mnt/store/upper/etc/X11/xorg-bus-id /mnt/store/upper/usr/lib/modprobe.d/video-card-disable.conf
+sudo umount /mnt/store /mnt/antix</code></pre>
+</section>
 <section id="modes">
     <h2>which kind of persistence</h2>
     <p>antiX can keep your changes in more than one way. This guide uses the first one. It never asks whether to save at shutdown, and it uses little memory.</p>
@@ -164,7 +167,6 @@ sudo umount /mnt/antix</code></pre>
     </table>
     <p>You can also choose a mode by hand when antiX starts. In the UEFI menu, open "Advanced Options", then "Persistence option". In the older BIOS menu, press F5, "Persist".</p>
 </section>
-
 <section id="limits">
     <h2>limits to know about</h2>
     <dl class="guards">
@@ -172,10 +174,9 @@ sudo umount /mnt/antix</code></pre>
         <div><dt>Not encrypted</dt><dd>Anybody who holds the stick can read what is on it, even without your password. Please do not keep private papers or secrets on it.</dd></div>
         <div><dt>Wear and speed</dt><dd>Changes are written to the stick as you work. That means more writing, and so more wear, than on a stick that saves nothing. How fast antiX feels depends on your stick. Please keep a copy of important files somewhere else.</dd></div>
         <div><dt>What we tested</dt><dd>In December 2026 we wrote a virtual USB stick, turned persistence on and started it in a virtual machine, a computer simulated in software. After a restart, a saved file and the new password were still there, on both UEFI and older BIOS.</dd></div>
-        <div><dt>What we did not test</dt><dd>We wrote a real stick (Kingston DataTraveler 3.0) from Ubuntu and checked its contents, but we have not yet started a real computer from it. We have not tried writing the stick from Fedora or Arch.</dd></div>
+        <div><dt>What is not confirmed yet</dt><dd>We wrote a real stick (Kingston DataTraveler 3.0) from Ubuntu and checked its contents, and started a laptop from it. antiX started and saved its changes to the stick, but <a href="#graphics">the desktop did not appear</a> after we chose the NVIDIA chip. We have not yet confirmed a working desktop on a real computer. We have not tried writing the stick from Fedora or Arch.</dd></div>
     </dl>
 </section>
-
 <section id="restore">
     <h2>turn it back into a normal stick</h2>
     <div class="callout hazard">
@@ -188,7 +189,6 @@ sudo umount /mnt/antix</code></pre>
 sudo ./format-usb.sh /dev/sdX KINGSTON</code></pre>
     <p><code>KINGSTON</code> is only an example of a name for the stick. The format is NTFS, which Windows can read. Add <code>--exfat</code> to the end of the last two lines if you prefer exFAT.</p>
 </section>
-
 <footer class="foot">MITNC-1.0</footer>
 </div>
 <cocode-foot repo="cocodedk/usb-formatter">
