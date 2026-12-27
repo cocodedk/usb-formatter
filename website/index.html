@@ -56,7 +56,7 @@ SEO keywords:
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Linux",
   "inLanguage": "en",
-  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "license": "https://github.com/cocodedk/usb-formatter/blob/main/LICENSE",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": {
     "@type": "Person",
@@ -158,6 +158,11 @@ sudo ./format-usb.sh /dev/sdX KINGSTON</code></pre>
     <p>The most common failure is "device busy" — a file manager opened a partition the moment you plugged the stick in. Run the diagnostic to see the holder:</p>
 <pre><code>sudo ./format-usb.sh /dev/sdX --diagnose</code></pre>
     <p>You get an <code>lsblk</code> tree, all live mount entries, the output of <code>fuser -v</code> on every partition node, and the LVM picture from <code>pvs</code> and <code>lvs</code>. Close the file manager (or kill the holder), unplug, replug, retry.</p>
+</section>
+
+<section id="live-usb">
+    <h2>live linux that keeps your changes</h2>
+    <p>Want a Linux that starts from the stick and still has your files after a restart? The <a href="live-usb/">live USB guide</a> shows how, using antiX; it is a separate job that <code>format-usb.sh</code> does not do. Writing that stick erases everything on it.</p>
 </section>
 
 <footer class="foot">

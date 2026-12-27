@@ -56,7 +56,7 @@ SEO keywords:
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Linux",
   "inLanguage": "fa",
-  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "license": "https://github.com/cocodedk/usb-formatter/blob/main/LICENSE",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": {
     "@type": "Person",
@@ -158,6 +158,11 @@ sudo ./format-usb.sh /dev/sdX KINGSTON</code></pre>
     <p>متداول‌ترین خطا "device busy" است — یک فایل‌منیجر همان لحظه که فلش را زده‌اید پارتیشنش را باز کرده. برای دیدن این که چه چیزی در دست گرفته، تشخیص را اجرا کنید:</p>
 <pre><code>sudo ./format-usb.sh /dev/sdX --diagnose</code></pre>
     <p>یک درخت <code>lsblk</code>، تمام مونت‌های زنده، خروجی <code>fuser -v</code> روی هر گره‌ی پارتیشن، و تصویر LVM از <code>pvs</code> و <code>lvs</code> را می‌بینید. فایل‌منیجر را ببندید (یا holder را kill کنید)، فلش را بکشید بیرون و دوباره بزنید، و یک بار دیگر امتحان کنید.</p>
+</section>
+
+<section id="live-usb">
+    <h2>لینوکس زنده‌ای که تغییرات را نگه می‌دارد</h2>
+    <p>لینوکسی می‌خواهید که از روی فلش اجرا شود و فایل‌هایتان بعد از راه‌اندازی دوباره سر جایشان باشند؟ <a href="live-usb/">راهنمای فلش لینوکس زنده</a> روش کار را با antiX نشان می‌دهد؛ این کار جداگانه‌ای است و از <code>format-usb.sh</code> برنمی‌آید. ساختن این فلش همه‌ی محتوای آن را پاک می‌کند.</p>
 </section>
 
 <footer class="foot">

@@ -159,6 +159,7 @@ footer.foot a:hover { color: var(--hazard); }
 [dir="rtl"] .steps > li::before { left: auto; right: 0; }
 [dir="rtl"] .callout { border-left: 0; border-right: 4px solid var(--phosphor); }
 [dir="rtl"] .callout.hazard { border-right-color: var(--hazard); }
+[dir="rtl"] .flags th, [dir="rtl"] .flags td { text-align: right; padding: 0.5rem 0 0.5rem 0.5rem; }
 [dir="rtl"] .flags td:first-child { direction: ltr; text-align: right; }
 [dir="rtl"] section > h2::before { content: " ##"; }
 [dir="rtl"] code, [dir="rtl"] .ltr { direction: ltr; unicode-bidi: isolate; }
